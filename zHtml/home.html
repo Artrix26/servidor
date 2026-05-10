@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{% usuario.cookies[nombre] %}}</title>
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --accent-color: #007bff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --hover-bg: #f1f3f5;
+            --delete-color: #dc3545;
+            --delete-hover: #fff0f0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .action-bar {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .btn-action {
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            width: fit-content;
+            box-shadow: 0 2px 8px rgba(0,123,255,0.25);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        }
+
+        .btn-action:hover {
+            background-color: #0069d9;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-action:active {
+            transform: translateY(0);
+        }
+
+        .btn-action.secondary {
+            background-color: #6c757d;
+            box-shadow: 0 2px 8px rgba(108,117,125,0.25);
+        }
+
+        .btn-action.secondary:hover {
+            background-color: #5a6268;
+            box-shadow: 0 4px 12px rgba(108,117,125,0.35);
+        }
+
+        @media (max-width: 600px) {
+            .action-bar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                flex-direction: row;
+                align-items: stretch;
+                gap: 0;
+                border-radius: 0;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+
+            .btn-action {
+                flex: 1;
+                text-align: center;
+                border-radius: 0;
+                padding: 14px 8px;
+                font-size: 0.9rem;
+                box-shadow: none;
+                width: auto;
+            }
+
+            .btn-action:hover {
+                transform: none;
+                box-shadow: none;
+            }
+
+            .btn-action + .btn-action {
+                border-left: 1px solid rgba(255,255,255,0.2);
+            }
+
+            .container {
+                margin-top: 60px !important;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            margin: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h2 { margin: 0; font-size: 1.2rem; font-weight: 500; }
+
+        .titulo {
+            color: var(--accent-color);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .titulo:hover {
+            background: var(--hover-bg);
+            text-decoration: underline;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 4px 0;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .item-row:hover {
+            background-color: var(--hover-bg);
+            border-color: #dee2e6;
+            transform: translateX(5px);
+        }
+
+        .archivos {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--text-main);
+            text-decoration: none;
+            min-width: 0;
+        }
+
+        .archivos:visited { color: var(--text-main); }
+        .archivos:active { background-color: #e9ecef; }
+
+        .btn-delete {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            color: var(--delete-color);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            opacity: 0.4;
+            transition: opacity 0.2s, background 0.2s;
+            margin-right: 6px;
+        }
+
+        .item-row:hover .btn-delete { opacity: 1; }
+
+        .btn-delete:hover {
+            background-color: var(--delete-hover);
+            opacity: 1;
+        }
+
+        p { color: var(--text-muted); font-style: italic; }
+    </style>
+</head>
+<body style="font-family: {{% contexto.fuente %}};">
+
+    <div class="action-bar">
+        <a class="btn-action secondary"
+           href="/download?path={{% path %}}"
+           onclick="return confirm('¿Descargar la carpeta actual?')">⬇ Descargar carpeta</a>
+        <a class="btn-action" href="/upload?path={{% path %}}">+ Subir</a>
+    </div>
+
+    <div class="container">
+        <div class="header-nav">
+            {{% titulo %}}
+        </div>
+
+        <div class="file-list">
+            {{% dir_data %}}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+        --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        --input-border: #d1d5db;
+      }
+
+      body {
+        font-family: {{% contexto.fuente %}}, sans-serif;
+        background: var(--bg-gradient);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .login-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 360px;
+      }
+
+      h2 {
+        margin-bottom: 1.5rem;
+        color: #1f2937;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      form {
+        text-align: left; /* Alineamos etiquetas a la izquierda para mejor lectura */
+      }
+
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #4b5563;
+        margin-bottom: 0.5rem;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1.25rem;
+        border: 1px solid var(--input-border);
+        border-radius: 0.5rem;
+        box-sizing: border-box; /* Evita que el input se salga del contenedor */
+        transition: border-color 0.2s, ring 0.2s;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 0.5rem;
+      }
+
+      button:hover {
+        background-color: var(--primary-hover);
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Iniciar sesión</h2>
+        <form action="/login" method="post">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" name="usuario" type="text" placeholder="Tu nombre de usuario" required>
+
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" placeholder="••••••••" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+</body>
+</html>

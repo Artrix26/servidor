@@ -1,0 +1,39 @@
+{
+  "duckdns": {
+    "dominio": "",
+    "duckdns_token": "",
+    "url": "https://www.duckdns.org/update?domains={}&token={}&ip="
+  },
+  "certificados": {
+    "cert_path" : "/zCertificados",
+    "cert_name" : "/.pem",
+    "priv_key_name" : "/.pem",
+    "pswd": ""
+  },
+  "upnp": {
+    "do_upnp": false,
+    "puerto_interno": 50000,
+    "puerto_externo": 50000,
+    "descripcion" : "FTP HTTPS"
+  },
+  "html": {
+    "fuente_de_letra": "Arial",
+    "files_first": true,
+    "html_path" : "/zHtml"
+  },
+  "guardian": {
+    "url":  "http://ip-api.com/json/{}",
+    "user_data_path": "/zUsuarios",
+    "user_data_name" : "/usuarios.csv",
+    "token_name": "/tokens.csv",
+    "white_list_name": "/whiteList.txt"
+  },
+
+  "cd": "C:/Users/fcosa/Desktop/servidor",
+  "file_path" : "C:/Users/fcosa/Desktop/GITI",
+
+  "cookie_time" : 43200,
+  "print": true,
+  "log": false,
+  "privado": true
+}

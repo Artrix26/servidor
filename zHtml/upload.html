@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{% path %}}</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --primary-hover: #357abd;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: {{% contexto.fuente %}}, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .upload-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: #555;
+            word-break: break-all;
+        }
+
+        .toggle-container {
+            display: flex;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #888;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .file-input-container {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .file-input-container:hover {
+            border-color: var(--primary-color);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        input[type="submit"] {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        input[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="upload-card">
+        <h2>Subir a: {{% path %}}</h2>
+
+        <div class="toggle-container">
+            <button type="button" class="toggle-btn active" onclick="setMode('files')">📄 Archivos</button>
+            <button type="button" class="toggle-btn" onclick="setMode('folder')">📁 Carpeta</button>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="file-input-container">
+                <input type="file" name="file_folder" multiple id="fileInput">
+            </div>
+
+            <input type="submit" value="Subir">
+        </form>
+
+        <a href="{{% contexto.url %}}" class="back-link">← Volver a la página principal</a>
+    </div>
+
+    <script>
+        const input = document.getElementById('fileInput');
+        const buttons = document.querySelectorAll('.toggle-btn');
+        const submitBtn = document.querySelector('input[type="submit"]');
+
+        function setMode(mode) {
+            // Actualizar botones activos
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('active', (i === 0) === (mode === 'files'));
+            });
+
+            if (mode === 'folder') {
+                input.setAttribute('webkitdirectory', '');
+                input.setAttribute('directory', '');
+                submitBtn.value = 'Subir Carpeta';
+            } else {
+                input.removeAttribute('webkitdirectory');
+                input.removeAttribute('directory');
+                submitBtn.value = 'Subir Archivos';
+            }
+
+            // Limpiar selección anterior al cambiar modo
+            input.value = '';
+        }
+    </script>
+
+</body>
+</html>

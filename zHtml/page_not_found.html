@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - No encontrado</title>
+    <style>
+        :root {
+            --error-color: #ef4444;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-color: #f9fafb;
+        }
+
+        body {
+            font-family: {{% contexto.fuente %}}, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .error-container {
+            max-width: 500px;
+            padding: 2rem;
+        }
+
+        .error-code {
+            font-size: 6rem;
+            font-weight: 900;
+            margin: 0;
+            color: var(--error-color);
+            line-height: 1;
+            opacity: 0.2;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            line-height: 1.4;
+        }
+
+        .path-display {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-home {
+            display: inline-block;
+            background-color: var(--text-dark);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-home:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* Una pequeña animación sutil */
+        .illustration {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <div class="illustration">🔍</div>
+
+        <h3>
+            Lo sentimos, pero la dirección <br>
+            <span class="path-display">{{% usuario.path %}}</span> <br>
+            no está disponible.
+        </h3>
+
+        <p>Es posible que el enlace esté roto o que la carpeta haya sido movida.</p>
+
+        <a href="{{% contexto.url %}}" class="btn-home">
+            Volver a la página principal
+        </a>
+    </div>
+
+</body>
+</html>
